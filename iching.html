@@ -229,6 +229,46 @@
             border-top-color: #888;
             border-left-color: #888;
         }
+        @media (max-width: 600px), (pointer: coarse) {
+            body { padding: 64px 14px 30px; }
+            .toggle-switch {
+                top: 12px;
+                right: 70px;
+                width: 64px;
+                height: 38px;
+                border-radius: 38px;
+            }
+            .toggle-switch::before {
+                top: 3px;
+                left: 2px;
+                width: 30px;
+                height: 30px;
+            }
+            .toggle-switch.active::before { transform: translateX(28px); }
+            .toggle-switch .mode-icon { width: 17px; height: 17px; }
+            .toggle-switch .sun { right: 9px; }
+            .toggle-switch .moon { left: 9px; }
+            .help-btn {
+                top: 12px;
+                right: 12px;
+                height: 38px;
+                padding: 0 18px;
+                font-size: 17px;
+            }
+            #hexagram-image {
+                width: 160px;
+                height: 174px;
+                max-width: 100%;
+                image-rendering: pixelated;
+            }
+            #submit, #reset {
+                height: 80px;
+                padding: 0 22px;
+                margin: 8px 5px;
+                font-size: 32px;
+                border-radius: 12px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -297,7 +337,7 @@
             { name: "111011</p>10. 履 (lǚ) Treading </p>", image: "10 Treading.png", description: "<p><hr width=50%><i>Treading. Treading upon the tail of the tiger.<br>It does not bite the man. Success.</i></p><hr width=50%>The situation is really difficult. That which is strongest and that which is weakest are close together. The weak follows behind the strong and worries it. The strong, however, acquiesces and does not hurt the weak, because the contact is in good humor and harmless.  </p>       In terms of a human situation, one is handling wild, intractable people. In such a case one's purpose will be achieved if one behaves with decorum. Pleasant manners succeed even with irritable people.  </p>" },
             { name: "000111</p>11. 泰 (tài) Peace </p>", image: "11 Peace.png", description: "<p><hr width=50%><i>Peace. The small departs,<br>The great approaches.<br>Good fortune. Success.</i></p><hr width=50%>This hexagram denotes a time in nature when heaven seems to be on earth. Heaven has placed itself beneath the earth, and so their powers unite in deep harmony. Then peace and blessing descend upon all living things.  </p>       In the world of man it is a time of social harmony; those in high places show favor to the lowly, and the lowly and inferior is an end to all feuds.  </p>       Inside, at the center, in the key position, is the light principle; the dark principle is outside. Thus the light has a powerful influence, while the dark is submissive. In this way each receives its due. When the good elements of society occupy a central position and are in control, the evil elements come under their influence and change for the better. When the spirit of heaven rules in man, his animal nature also comes under its influence and takes its appropriate place.  </p>       The individual lines enter the hexagram from below and leave it again at the top. Here the small, weak, and evil elements are about to take their departure, while the great, strong, and good elements are moving up. This brings good fortune and success.  </p>" },
             { name: "111000</p>12. 否 (pǐ) Standstill </p>", image: "12 Standstill.png", description: "<p><hr width=50%><i>Standstill. Evil people do not further<br>The perseverance of the superior man.<br>The great departs; the small approaches.</i></p><hr width=50%>Heaven and earth are out of communion and all things are benumbed. What is above has no relation to what is below, and on earth confusion and disorder prevail. The dark power is within, the light power is without. Weakness is within, harshness without. Within are the inferior, and without are the superior. The way of inferior people is in ascent; the way of superior people is one the decline. But the superior people do not allow themselves to be turned from their principles. If the possibility of exerting influence is closed to them, they nevertheless remain faithful to their principles and withdraw into seclusion.  </p>" },
-            { name: "111101</p>13. 同人 (tóng rén) Fellowship </p>", image: "13Fellowship.png", description: "<p><hr width=50%><i>Fellowship with Men in the open.<br>Success.<br>It furthers one to cross the great water.<br>The perseverance of the superior man furthers.</i></p><hr width=50%>True fellowship among men must be based upon a concern that is universal. It is not the private interests of the individual that create lasting fellowship among men, but rather the goals of humanity. That is why it is said that fellowship with men in the open succeeds. If unity of this kind prevails, even difficult and dangerous tasks, such as crossing the great water, can be accomplished. But in order to bring about this sort of fellowship, a persevering and enlightened leader is needed — a man with clear, convincing, and inspiring aims and the strength to carry them out. (The inner trigram means clarity; the outer, strength.)  " },
+            { name: "111101</p>13. 同人 (tóng rén) Fellowship </p>", image: "13 Fellowship.png", description: "<p><hr width=50%><i>Fellowship with Men in the open.<br>Success.<br>It furthers one to cross the great water.<br>The perseverance of the superior man furthers.</i></p><hr width=50%>True fellowship among men must be based upon a concern that is universal. It is not the private interests of the individual that create lasting fellowship among men, but rather the goals of humanity. That is why it is said that fellowship with men in the open succeeds. If unity of this kind prevails, even difficult and dangerous tasks, such as crossing the great water, can be accomplished. But in order to bring about this sort of fellowship, a persevering and enlightened leader is needed — a man with clear, convincing, and inspiring aims and the strength to carry them out. (The inner trigram means clarity; the outer, strength.)  " },
             { name: "101111</p>14. 大有 (dà yǒu) Possession </p>", image: "14 Possession.png", description: "<p><hr width=50%><i>Possession in Great Measure.<br>Supreme success.</i></p><hr width=50%>The two trigrams indicate that strength and clarity unite. Possessions great measure is determined by fate and accords with the time. How is it possible that the weak line has power to hold the strong lines fast and to possess them? It is done by virtue of unselfish modesty. The time is favorable — a time of strength within, clarity and culture without. Power is expressing itself in graceful and controlled way. This brings supreme success and wealth.  </p>" },
             { name: "000100</p>15. 謙 (qiān) Modesty </p>", image: "15 Modesty.png", description: "<p><hr width=50%><i>Modesty creates success.<br>The superior man carries things through.</i></p><hr width=50%>It is the law of heaven to make fullness empty and to make full what is modest; when the sun is at its zenith, it must, according to the law of heaven, turn toward its setting, and at its nadir it rises toward a new dawn. In obedience to the same law, the moon when it is full begins to wane, and when empty of light it waxes again. This heavenly law works itself out in the fates of men also. It is the law of earth to alter the full and to contribute to the modest. High mountains are worn down by the waters, and the valleys are filled up. It is the law of fate to undermine what is full and to prosper the modest. And men also hate fullness and love the modest.  </p>       The destinies of men are subject to immutable laws that must fulfill themselves. But man has it in his power to shape his fate, according as his behavior exposes him to the influence of benevolent or of destructive forces. When a man holds a high position and is nevertheless modest, he shines with the light of wisdom; if he is in a lowly position and is modest, he cannot be passed by. Thus the superior man can carry out his work to the end without boasting of what he has achieved.  </p>" },
             { name: "001000</p>16. 豫 (yù) Enthusiasm </p>", image: "16 Enthusiasm.png", description: "<p><hr width=50%><i>Enthusiasm. It furthers one to install helpers<br>And to set armies marching.</i></p><hr width=50%>The time of enthusiasm derives from the fact that there is at hand an eminent man who is in sympathy with the spirit of the people and acts in accord with it. Hence he finds universal and willing obedience. To arouse enthusiasm it is necessary for a man to adjust himself and his ordinances to the character of those whom he has to lead. The inviolability of natural laws rests on this principle of movement along the line of least resistance. These laws are not forces external to things but represent the harmony of movement immanent in them. That is why the celestial bodies do not deviate from their orbits and why all events in nature occur with fixed regularity. It is the same with human society: only such laws are rooted in popular sentiment can be enforced, while laws violating this sentiment merely arouse resentment.  </p>       Again, it is enthusiasm that enables us to install helpers for the completion of an undertaking without fear of secret opposition. It is enthusiasm too that can unify mass movements, as in war, so that they achieve victory.  </p>" },
