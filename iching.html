@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <title>I Ching Oracle - Ancient Chinese Book of Changes</title>
+    <title>I Ching Oracle · Book of Changes</title>
     
     <!-- Enhanced Meta Tags -->
     <meta name="Rating" content="general" />
@@ -18,7 +18,7 @@
     <link rel="canonical" href="https://radius.center/iching/iching.html">
     
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="I Ching Oracle - Ancient Chinese Book of Changes">
+    <meta property="og:title" content="I Ching Oracle · Book of Changes">
     <meta property="og:description" content="Consult the 3000-year-old I Ching oracle with 64 hexagram readings for wisdom and guidance">
     <meta property="og:url" content="https://radius.center/iching/iching.html">
     <meta property="og:type" content="website">
@@ -229,8 +229,255 @@
             border-top-color: #888;
             border-left-color: #888;
         }
+    </style>
+    <style>
+        /* Light theme adopted from the mystical variant */
+        body {
+            background: #f4f5f7;
+            color: #20242b;
+            display: block;
+            text-align: left;
+            max-width: none;
+            margin: 0;
+            padding: 76px 24px 56px;
+        }
+        body.dark-mode {
+            background: #26282d;
+            color: #f1f2f4;
+        }
+        body:not(.dark-mode) {
+            background: radial-gradient(1200px 640px at 50% -12%, #fbf5e7, #f2e9d7 58%, #ebdfc9);
+            color: #2e2517;
+            font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+            padding: 76px 24px 64px;
+        }
+        .shell { max-width: 720px; margin: 0 auto; }
+        .oracle-head { text-align: center; margin-bottom: 28px; }
+        .oracle-head h1 {
+            margin: 0 0 6px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-weight: 600;
+            font-size: clamp(26px, 4vw, 34px);
+            letter-spacing: 0.01em;
+        }
+        body:not(.dark-mode) .oracle-head { margin-bottom: 30px; }
+        body:not(.dark-mode) .oracle-head h1 {
+            margin: 0 0 8px;
+            font-family: inherit;
+            font-weight: 400;
+            font-size: clamp(27px, 4vw, 36px);
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #6b5118;
+        }
+        .oracle-head .tagline {
+            margin: 0;
+            font-size: 14px;
+            color: #626977;
+        }
+        body.dark-mode .tagline { color: #a4aab5; }
+        body:not(.dark-mode) .oracle-head .tagline {
+            font-style: italic;
+            font-size: 15px;
+            letter-spacing: 0.04em;
+            color: #6a5733;
+        }
+        body:not(.dark-mode) .oracle-head::after {
+            content: "❖";
+            display: block;
+            margin-top: 14px;
+            color: #a8802c;
+            font-size: 14px;
+        }
+        .ask-card, .reading-card {
+            background: #fff;
+            border: 1px solid #e2e5e9;
+            border-radius: 10px;
+        }
+        .ask-card {
+            padding: 18px;
+            box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+        }
+        body.dark-mode .ask-card,
+        body.dark-mode .reading-card {
+            background: #33363c;
+            border-color: #43464d;
+        }
+        body:not(.dark-mode) .ask-card,
+        body:not(.dark-mode) .reading-card {
+            background: rgba(252, 247, 236, 0.92);
+            border: 1px solid rgba(139, 104, 28, 0.38);
+            border-radius: 2px;
+            box-shadow: 0 1px 2px rgba(74, 55, 18, 0.08);
+        }
+        .field-label {
+            display: block;
+            margin: 0 0 8px 2px;
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #626977;
+        }
+        body.dark-mode .field-label { color: #9aa0ab; }
+        body:not(.dark-mode) .field-label {
+            letter-spacing: 0.22em;
+            color: #6a5733;
+        }
+        .actions { display: flex; justify-content: center; }
+        #result {
+            display: block;
+            margin-top: 24px;
+            min-height: 0;
+        }
+        body:not(.dark-mode) #result { margin-top: 26px; }
+        .reading-card {
+            padding: 30px 32px 34px;
+            animation: card-rise 0.35s ease-out both;
+        }
+        body:not(.dark-mode) .reading-card {
+            position: relative;
+            padding: 36px 36px 40px;
+            animation: card-rise 0.4s ease-out both;
+        }
+        body:not(.dark-mode) .reading-card::before {
+            content: "";
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(139, 104, 28, 0.28);
+            pointer-events: none;
+        }
+        @keyframes card-rise {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .reading-card { animation: none; }
+        }
+        .seal { margin: 0 auto 18px; width: 160px; }
+        .seal img {
+            display: block;
+            width: 160px;
+            height: 174px;
+            image-rendering: pixelated;
+            mix-blend-mode: multiply;
+        }
+        body.dark-mode .seal img {
+            filter: invert(1);
+            mix-blend-mode: screen;
+        }
+        body:not(.dark-mode) .seal {
+            width: 200px;
+            height: 214px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            background: radial-gradient(circle at 50% 38%, #fdf8ec, #f2e6cc);
+            border: 1px solid #c9a45c;
+            box-shadow: 0 0 0 4px rgba(201, 164, 92, 0.16), inset 0 0 22px rgba(139, 104, 28, 0.16);
+        }
+        .hex-label {
+            margin: 0 0 4px;
+            text-align: center;
+            font-size: 12px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #626977;
+        }
+        body.dark-mode .hex-label { color: #a4aab5; }
+        body:not(.dark-mode) .hex-label {
+            margin: 0 0 6px;
+            letter-spacing: 0.3em;
+            color: #8a6d2f;
+        }
+        .hex-title {
+            margin: 0 0 22px;
+            text-align: center;
+            font-family: Georgia, "Times New Roman", serif;
+            font-weight: 600;
+            font-size: 26px;
+            line-height: 1.25;
+        }
+        body:not(.dark-mode) .hex-title {
+            margin: 0 0 24px;
+            font-family: inherit;
+            font-weight: 400;
+            font-size: 30px;
+            letter-spacing: 0.06em;
+            color: #3a2c14;
+        }
+        .judgment {
+            margin: 0 0 24px;
+            padding: 18px 6px;
+            border-top: 1px solid #d9dce1;
+            border-bottom: 1px solid #d9dce1;
+            text-align: center;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 17px;
+            font-style: italic;
+            line-height: 1.6;
+            color: #2b2f36;
+        }
+        body.dark-mode .judgment {
+            border-color: #4a4d54;
+            color: #e6e8eb;
+        }
+        body:not(.dark-mode) .judgment {
+            margin: 0 0 26px;
+            padding: 18px 8px;
+            border-color: rgba(139, 104, 28, 0.35);
+            font-family: inherit;
+            line-height: 1.65;
+            color: #4a3a1c;
+        }
+        .reading {
+            max-width: 62ch;
+            margin: 0 auto;
+            font-size: 15px;
+            line-height: 1.72;
+            color: #33373d;
+        }
+        .reading p { margin: 0 0 1em; }
+        body.dark-mode .reading { color: #d6d9dd; }
+        body:not(.dark-mode) .reading { line-height: 1.8; color: #3b2f1a; }
+        /* Light-mode chrome in the mystical palette */
+        body:not(.dark-mode) .toggle-switch { background-color: #cbbf9e; }
+        body:not(.dark-mode) .toggle-switch::before { background-color: #fbf5e8; }
+        body:not(.dark-mode) .toggle-switch.active { background-color: #a8802c; }
+        body:not(.dark-mode) .toggle-switch .sun { color: #e8b64a; }
+        body:not(.dark-mode) .toggle-switch .moon { color: #fdf8ec; }
+        body:not(.dark-mode) .toggle-switch:focus-visible { outline-color: #a8802c; }
+        body:not(.dark-mode) .help-btn {
+            background-color: rgba(252, 247, 236, 0.85);
+            color: #5b4a26;
+            border: 1px solid rgba(139, 104, 28, 0.45);
+            border-radius: 2px;
+            font-family: inherit;
+            font-weight: 600;
+        }
+        body:not(.dark-mode) .help-btn:hover { background-color: #f3ead7; }
+        body:not(.dark-mode) #question {
+            background-color: rgba(255, 252, 244, 0.92);
+            color: #2e2517;
+            border: 1px solid #c8b48a;
+            border-radius: 2px;
+            font-family: inherit;
+        }
+        body:not(.dark-mode) button {
+            background-color: transparent;
+            color: #5b4a26;
+            border: 1px solid #b89d62;
+            border-radius: 2px;
+            font-family: inherit;
+            letter-spacing: 0.1em;
+        }
+        body:not(.dark-mode) button:hover { background-color: rgba(168, 128, 44, 0.12); }
         @media (max-width: 600px), (pointer: coarse) {
-            body { padding: 64px 14px 30px; }
+            body { padding: 64px 14px 40px; }
+            body:not(.dark-mode) { padding: 64px 14px 44px; }
+            .reading-card { padding: 22px 18px 26px; }
+            body:not(.dark-mode) .reading-card { padding: 26px 20px 30px; }
             .toggle-switch {
                 top: 12px;
                 right: 70px;
@@ -255,19 +502,20 @@
                 padding: 0 18px;
                 font-size: 17px;
             }
-            #hexagram-image {
-                width: 160px;
-                height: 174px;
-                max-width: 100%;
-                image-rendering: pixelated;
-            }
+            .actions { gap: 10px; }
             #submit, #reset {
+                flex: 1 1 0;
+                max-width: 185px;
                 height: 80px;
-                padding: 0 22px;
-                margin: 8px 5px;
+                margin: 0;
+                padding: 0 12px;
                 font-size: 32px;
                 border-radius: 12px;
             }
+            .seal { width: 320px; max-width: 100%; }
+            .seal img { width: 100%; height: auto; }
+            body:not(.dark-mode) .seal { width: min(400px, 100%); height: auto; aspect-ratio: 200 / 214; }
+            body:not(.dark-mode) .seal img { width: 80%; }
         }
     </style>
 </head>
@@ -277,19 +525,21 @@
     <svg class="mode-icon moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.4 9.7A5.7 5.7 0 0 1 6.3 2.6a5.8 5.8 0 1 0 7.1 7.1z" fill="currentColor"/></svg>
 </div>
 <a href="help.html" class="help-btn" title="Help Documentation" aria-label="Help Documentation">?</a>
-    <div class="controls-section">
-        <div class="hidden-title"><center><h1>I'Ching Oracle</h1></center></p></div>
-        <textarea id="question" rows="3" placeholder="Enter your question here..."></textarea>
-        <br>
-        <button id="submit">Submit</button>
-        <button id="reset">Reset</button>
-    </div>
-    <div id="result">
-        <div>
-            <img id="hexagram-image" src="" alt="I Ching Hexagram" style="display: none;">
-            <p id="hexagram-description"></p>
-        </div>
-    </div>
+    <main class="shell">
+        <header class="oracle-head">
+            <h1>I'Ching Oracle</h1>
+            <p class="tagline">Ask a question and cast the Book of Changes</p>
+        </header>
+        <section class="ask-card" aria-label="Ask the oracle">
+            <label class="field-label" for="question">Your question</label>
+            <textarea id="question" rows="3" placeholder="Enter your question here..."></textarea>
+            <div class="actions">
+                <button id="submit">Submit</button>
+                <button id="reset">Reset</button>
+            </div>
+        </section>
+        <section id="result" aria-live="polite"></section>
+    </main>
 
     <script>
     	// Dark mode toggle functionality
@@ -321,8 +571,7 @@
         const submitBtn = document.getElementById('submit');
         const resetBtn = document.getElementById('reset');
         const questionInput = document.getElementById('question');
-        const hexagramImage = document.getElementById('hexagram-image');
-        const hexagramDescription = document.getElementById('hexagram-description');
+        const resultEl = document.getElementById('result');
 
         const iChingHexagrams = [
             { name: "111111</p>1. 乾 (qián) The Creative </p>", image: "01 Creative.png", description: "<p><hr width=50%><i>The Creative works sublime success,<br>Furthering through perseverance.</i></p><hr width=50%>According to the original meaning, the attributes [sublimity, potentiality of success, power to further, perseverance] are paired. When an individual draws this oracle, it means that success will come to him from the primal depths of the universe and that everything depends upon his seeking his happiness and that of others in one way only, that is, by perseverance in what is right.  </p>       The specific meanings of the four attributes became the subject of speculation at an early date. The Chinese word here rendered by <i>sublime</i> means literally <i>head, origin, great.</i> This is why Confucius says in explaining it: <i>Great indeed is the generating power of the Creative; all beings owe their beginning to it. This power permeates all heaven.</i> For this attribute inheres in the other three as well.  </p>       The beginning of all things lies still in the beyond in the form of ideas that have yet to become real. But the Creative furthermore has power to lend form to these archetypes of ideas. This is indicated in the word success, and the process is represented by an image from nature: The clouds pass and the rain does its work, and all individual beings flow into their forms.  </p>       Applies to the human world, these attributes show the great man the way to notable success: Because he sees with great clarity and cause and effects, he completes the six steps at the right time and mounts toward heaven on them at the right time, as though on six dragons. The six steps are the six different positions given in the hexagram, which are represented later by the dragon symbol. Here it is shown that the way to success lies in apprehending and giving actuality to the way of the universe [Tao], which, as a law running through end and beginning, brings about all phenomena in time. Thus each step attained forthwith becomes a preparation for the next. Time is no longer a hindrance but the means of making actual what is potential.  </p>       The act of creation having found expression in the two attributes sublimity and success, the work of conservation is shown to be a continuous actualization and differentiation of form. This is expressed in the two terms furthering (literally, creating that which accords with the nature of a given being) and persevering (literally, correct and firm). The course of the Creative alters and shapes beings until each attains its true, specific nature, then it keeps them in conformity with the Great Harmony. Thus does it show itself to further through perseverance.  </p>      In relation to the human sphere, this shows how the great man brings peace and security to the world through his activity in creating order: He towers high above the multitude of beings, and all lands are united in peace.  </p>       Another line of speculation goes still further in separating the words <i>sublime, success, furthering, perseverance,</i> and parallels them with the four cardinal virtues in humanity. To sublimity, which, as the fundamental principle, embraces all the other attributes, it links love. To the attribute success are linked the morals, which regulate and organize expressions of love and thereby make them successful. The attribute furthering is correlated with justice, which creates the conditions in which each receives that which accords with his being, that which is due him and which constitutes his happiness. The attribute perseverance is correlated with wisdom, which discerns the immutable laws of all that happens and can therefore bring about enduring conditions. These speculations, already broached in the commentary called Wên Yen, later formed the bridge connecting the philosophy of the <i>five stages (elements) of change,</i> as laid down in the Book of History (Shu Ching) with the philosophy of the Book of Changes, which is based solely on the polarity of positive and negative principles. In the course of time this combination of the two systems of thought opened the way for an increasingly intricate number symbolism.  </p>" },
@@ -395,16 +644,60 @@
             return iChingHexagrams[Math.floor(Math.random() * iChingHexagrams.length)];
         }
 
+        function parseHexagram(hexagram) {
+            const name = hexagram.name.replace(/<\/?p>/gi, ' ').trim();
+            const bits = (name.match(/^[01]{6}/) || [''])[0];
+            const rest = name.slice(bits.length).trim();
+            let number = '';
+            let hanzi = '';
+            let title = rest;
+            const match = rest.match(/^(\d+)\.\s*([^(（]+?)\s*[(（][^)）]*[)）]\s*(.*)$/);
+            if (match) {
+                number = match[1];
+                hanzi = match[2].trim();
+                title = match[3].trim();
+            } else {
+                const fallback = rest.match(/^(\d+)\.\s*(.*)$/);
+                if (fallback) {
+                    number = fallback[1];
+                    title = fallback[2].trim();
+                }
+            }
+            return { number, hanzi, title };
+        }
+
+        function parseReading(description) {
+            const parts = description
+                .replace(/<hr[^>]*>/gi, '')
+                .split(/<\/p>/i)
+                .map((part) => part.replace(/<p[^>]*>/gi, '').trim())
+                .filter(Boolean);
+            let judgment = '';
+            const first = parts.shift() || '';
+            const italics = first.match(/<i>([\s\S]*?)<\/i>/i);
+            if (italics) judgment = italics[1].trim();
+            const lead = first.replace(/<i>[\s\S]*?<\/i>/i, '').trim();
+            if (lead) parts.unshift(lead);
+            return { judgment, body: parts };
+        }
+
         function displayHexagram(hexagram) {
-            hexagramImage.src = hexagram.image;
-            hexagramImage.style.display = 'block';
-            hexagramDescription.innerHTML = `${hexagram.name} ${hexagram.description}`;
+            const info = parseHexagram(hexagram);
+            const reading = parseReading(hexagram.description);
+            const alt = `Hexagram ${info.number} ${info.title}`;
+            resultEl.innerHTML = `
+                <article class="reading-card">
+                    <div class="seal"><img src="${hexagram.image}" alt="${alt}" width="160" height="174"></div>
+                    <p class="hex-label">Hexagram ${info.number}${info.hanzi ? ' · ' + info.hanzi : ''}</p>
+                    <h2 class="hex-title">${info.title}</h2>
+                    ${reading.judgment ? `<blockquote class="judgment">${reading.judgment}</blockquote>` : ''}
+                    <div class="reading">${reading.body.map((p) => `<p>${p}</p>`).join('')}</div>
+                </article>`;
         }
 
         function reset() {
             questionInput.value = '';
-            hexagramImage.style.display = 'none';
-            hexagramDescription.innerHTML = '';
+            resultEl.innerHTML = '';
         }
 
 		submitBtn.addEventListener('click', () => {
