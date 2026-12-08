@@ -4,45 +4,58 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <title>I Ching Oracle · Book of Changes</title>
+    <title>I Ching Oracle · Free Online Book of Changes</title>
     
     <!-- Enhanced Meta Tags -->
     <meta name="Rating" content="general" />
-    <meta name="DESCRIPTION" content="Consult the ancient I Ching (Book of Changes) oracle for wisdom and guidance. Ask your question and receive one of 64 hexagram readings with detailed interpretations from this 3000-year-old Chinese divination system." />
-    <meta name="KEYWORDS" content="I Ching, Book of Changes, Chinese oracle, hexagrams, ancient wisdom, Chinese divination, Tao, yin yang, Chinese philosophy, divination oracle, ancient Chinese wisdom" />
+    <meta name="DESCRIPTION" content="Consult the I Ching (Book of Changes) oracle free: ask a question, cast one of 64 hexagrams, and read traditional Wilhelm/Baynes counsel in your browser." />
+    <meta name="KEYWORDS" content="I Ching, Book of Changes, Chinese oracle, hexagrams, Yijing, Chinese divination, King Wen sequence, yin yang, Chinese philosophy, Wilhelm translation" />
     <meta name="author" content="Radius.Center" />
     <meta name="distribution" content="Global" />
-    <meta name="robots" content="FOLLOW,INDEX" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#f2e9d7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#12141f" media="(prefers-color-scheme: dark)" />
     
     <!-- Canonical URL -->
     <link rel="canonical" href="https://radius.center/iching/iching.html">
     
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="I Ching Oracle · Book of Changes">
-    <meta property="og:description" content="Consult the 3000-year-old I Ching oracle with 64 hexagram readings for wisdom and guidance">
+    <meta property="og:title" content="I Ching Oracle · Free Online Book of Changes">
+    <meta property="og:description" content="Ask a question, cast one of the 64 hexagrams of the I Ching, and read its traditional counsel — free, in your browser.">
     <meta property="og:url" content="https://radius.center/iching/iching.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Radius.Center">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://radius.center/iching/favicon.png">
+    <meta property="og:image:width" content="442">
+    <meta property="og:image:height" content="442">
+    <meta property="og:image:alt" content="I Ching Oracle">
     
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="I Ching Oracle - Book of Changes">
-    <meta name="twitter:description" content="Ancient Chinese oracle with 64 hexagram readings for wisdom and spiritual guidance">
+    <meta name="twitter:title" content="I Ching Oracle · Free Online Book of Changes">
+    <meta name="twitter:description" content="Ask a question, cast one of the 64 hexagrams of the I Ching, and read its traditional counsel — free, in your browser.">
+    <meta name="twitter:image" content="https://radius.center/iching/favicon.png">
     
     <!-- Language and Hreflang -->
     <meta name="language" content="en">
     <link rel="alternate" hreflang="en" href="https://radius.center/iching/iching.html">
+    <link rel="alternate" hreflang="x-default" href="https://radius.center/iching/iching.html">
     
     <!-- Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "I Ching Oracle - Book of Changes",
-      "description": "Ancient Chinese divination system with 64 hexagram readings for wisdom and guidance",
+      "name": "I Ching Oracle",
+      "alternateName": "Book of Changes Oracle",
+      "description": "Consult the I Ching (Book of Changes) oracle free: ask a question, cast one of 64 hexagrams, and read traditional Wilhelm/Baynes counsel in your browser.",
       "url": "https://radius.center/iching/iching.html",
       "applicationCategory": "Entertainment",
       "operatingSystem": "Web Browser",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -53,7 +66,7 @@
         "name": "Radius.Center",
         "url": "https://radius.center"
       },
-      "keywords": ["I Ching", "Book of Changes", "Chinese oracle", "hexagrams", "ancient wisdom"],
+      "keywords": ["I Ching", "Book of Changes", "Chinese oracle", "hexagrams", "Yijing", "divination"],
       "genre": ["Ancient Wisdom", "Chinese Philosophy", "Divination"]
     }
     </script>
@@ -252,6 +265,17 @@
             padding: 76px 24px 64px;
         }
         .shell { max-width: 720px; margin: 0 auto; }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+            border: 0;
+        }
         .oracle-head { text-align: center; margin-bottom: 28px; }
         .oracle-head h1 {
             margin: 0 0 6px;
@@ -524,10 +548,10 @@
     <svg class="mode-icon sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><g stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M8 1.4v1.4M8 13.2v1.4M1.4 8h1.4M13.2 8h1.4M3.1 3.1l1 1M11.9 11.9l1 1M12.9 3.1l-1 1M4.1 11.9l-1 1"/></g></svg>
     <svg class="mode-icon moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.4 9.7A5.7 5.7 0 0 1 6.3 2.6a5.8 5.8 0 1 0 7.1 7.1z" fill="currentColor"/></svg>
 </div>
-<a href="help.html" class="help-btn" title="Help Documentation" aria-label="Help Documentation">?</a>
+<a href="help.html" class="help-btn" title="Help Documentation" aria-label="Help Documentation">?<span class="sr-only">Help &amp; Guide</span></a>
     <main class="shell">
         <header class="oracle-head">
-            <h1>I'Ching Oracle</h1>
+            <h1>I Ching Oracle</h1>
             <p class="tagline">Ask a question and cast the Book of Changes</p>
         </header>
         <section class="ask-card" aria-label="Ask the oracle">
