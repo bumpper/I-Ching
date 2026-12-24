@@ -1,0 +1,19 @@
+{
+  "name": "I Ching Oracle",
+  "short_name": "I Ching",
+  "description": "Ask a sincere question and cast one of the 64 hexagrams of the I Ching (Book of Changes), with traditional Wilhelm/Baynes readings.",
+  "id": "./",
+  "start_url": "./iching.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f2e9d7",
+  "theme_color": "#f2e9d7",
+  "categories": ["lifestyle", "books", "education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
