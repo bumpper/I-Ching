@@ -89,8 +89,8 @@ Options: `--yes` / `-Yes` accept the prompts non-interactively, `--dry-run` / `-
 
 - Download or sideload: `https://radius.center/iching/iching.apk` — copy it to the phone and tap it, or `adb install iching.apk`.
 - Package: `center.radius.iching`; signing certificate SHA-256 is verified through `https://radius.center/.well-known/assetlinks.json`.
-- Rebuilt on every release: bump `VERSION`, update the version badge and README, then run the Android build (`iching-android/build-apk.sh` on the maintainer's PC), which regenerates the APK as `iching.apk` and copies it into this folder.
-- **iOS:** no `.ipa` is built yet — it requires Xcode on macOS. On iPhone and iPad the site works from Safari and can be added to the home screen ("Add to Home Screen") using `manifest.json` and `icons/`.
+- Rebuilt on every release: bump `VERSION`, update the version badge and README, then run the Android build (`iching-android/build-apk.sh` inside this folder on the maintainer's PC), which regenerates the APK as `iching.apk` and copies it into the app folder. `iching-android/` is excluded from the public repository by `.gitignore` (it holds the signing keystore) and is not deployed.
+- **iOS wrapper project** — `iching-ios/` is a WKWebView shell with an Xcode project (`IChing.xcodeproj`, bundle id `center.radius.iching`) that loads the live app. It is excluded from the public repository by `.gitignore`; on macOS run `./iching-ios/build-ipa.sh` to build `iching.ipa` into this folder. No `.ipa` exists yet — it cannot be built on Windows. On iPhone and iPad the site also works from Safari and can be added to the home screen ("Add to Home Screen") using `manifest.json` and `icons/`.
 
 ## Version history
 
@@ -147,7 +147,7 @@ The judgments and explanations follow the classic Richard Wilhelm translation, r
 
 ## Deployment
 
-The site is static and hosted at [radius.center](https://radius.center). Copy the files above (including `VERSION`, `manifest.json`, `icons/` and `iching.apk`) to the `/iching/` directory of the web server — there is nothing to build or install. The Android project lives outside this folder in `../iching-android/`.
+The site is static and hosted at [radius.center](https://radius.center). Copy the files above (including `VERSION`, `manifest.json`, `icons/` and `iching.apk`) to the `/iching/` directory of the web server — there is nothing to build or install. The Android and iOS build projects live in `iching-android/` and `iching-ios/` inside this folder; both are excluded from the repository by `.gitignore` and must not be uploaded to the web server.
 
 ## License
 
