@@ -36,6 +36,6 @@ backup/
 backups/
 old/
 original/
-src-tauri/target
-src-tauri/gen
-tauri/src/**/*
+tauri/node_modules/
+tauri/src-tauri/target/
+tauri/src-tauri/gen/

@@ -4,7 +4,7 @@ A free, browser-based oracle for the **I Ching** (易經, *Yijing*) — the anci
 
 **Live app:** <https://radius.center/iching/>
 
-Current version: **1.4.0** — see [Version history](#version-history) and the [version badge on the help page](https://radius.center/iching/help.html).
+Current version: **1.5.0** — see [Version history](#version-history) and the [version badge on the help page](https://radius.center/iching/help.html).
 
 ## What this is
 
@@ -48,6 +48,7 @@ Solid = yang, broken = yin. Counted from the bottom line upward, the lines form 
 - **Help & Guide page** (`help.html`) with a searchable reference to every hexagram by number, name or pinyin.
 - **No dependencies, no build step** — plain HTML, CSS and JavaScript.
 - **Android app** — `iching.apk` packages the live site as a Trusted Web Activity (see [Android app](#android-app)).
+- **Desktop apps** — native offline builds with Tauri 2 for Windows, Linux and macOS, x64 and ARM64 (see [Desktop app](#desktop-app)).
 - **Self-host installer** — `INSTALL.sh` (macOS/Linux) and `INSTALL.ps1` (Windows) fetch the latest version from GitHub into a local web server.
 
 ## Quick start
@@ -92,6 +93,26 @@ Options: `--yes` / `-Yes` accept the prompts non-interactively, `--dry-run` / `-
 - Rebuilt on every release: bump `VERSION`, update the version badge and README, then run the Android build (`iching-android/build-apk.sh` inside this folder on the maintainer's PC), which regenerates the APK as `iching.apk` and copies it into the app folder. `iching-android/` is excluded from the public repository by `.gitignore` (it holds the signing keystore) and is not deployed.
 - **iOS wrapper project** — `iching-ios/` is a WKWebView shell with an Xcode project (`IChing.xcodeproj`, bundle id `center.radius.iching`) that loads the live app. It is excluded from the public repository by `.gitignore`; on macOS run `./iching-ios/build-ipa.sh` to build `iching.ipa` into this folder. No `.ipa` exists yet — it cannot be built on Windows. On iPhone and iPad the site also works from Safari and can be added to the home screen ("Add to Home Screen") using `manifest.json` and `icons/`.
 
+## Desktop app
+
+Native offline builds of the I Ching Oracle using **Tauri 2** (2.13.1). The web app is copied into `tauri/src/` and embedded in the executable, so the desktop builds need no browser and no internet connection. The Tauri project lives in `tauri/`; see [`tauri/README.md`](tauri/README.md) for the build recipe (Windows, Linux via the VPS Docker container, macOS on a Mac, each for x64 and ARM64).
+
+The built files sit next to `iching.html` in this folder:
+
+| OS | Architecture | Files |
+| --- | --- | --- |
+| Windows | x64 | `iching.exe` — standalone executable, no installer |
+| Windows | ARM64 | `iching-arm64.exe` — standalone executable, no installer |
+| Linux | x64 | `iching` (binary), `iching.deb`, `iching.rpm` |
+| Linux | ARM64 | `iching-arm64` (binary), `iching-arm64.deb`, `iching-arm64.rpm` |
+| macOS | Apple Silicon | `iching-arm64.dmg` (built on a Mac) |
+| macOS | Intel | `iching.dmg` (built on a Mac) |
+
+- ARM64 deliverables always carry the `-arm64` suffix.
+- The version displayed in the app (on the help page) and stored in the packages is synced from `VERSION` by `tauri/scripts/sync-web.sh`.
+- The desktop builds are refreshed on every app update, together with the APK and IPA, so they stay in step with `VERSION`.
+- The macOS builds are produced on macOS only (Tauri needs the Xcode SDK); until they are built on a Mac there are no `.dmg` files in the folder, and on macOS the web app can still be used from Safari.
+
 ## Version history
 
 Versioning is semantic (`MAJOR.MINOR.PATCH`): new features bump the minor version, fixes and housekeeping bump the patch version. `VERSION` is the source of truth. On every update, the same number must be updated in all of these places:
@@ -99,7 +120,8 @@ Versioning is semantic (`MAJOR.MINOR.PATCH`): new features bump the minor versio
 1. `VERSION`
 2. The **Current version** line at the top of this README (`Current version: **X.Y.Z**`) and a new row in the [Version history](#version-history) table
 3. The version badge at the top of `help.html` and the `app-version` meta tags in `iching.html` and `help.html`
-4. The Android `versionName` (via `iching-android/build-apk.sh`, which reads `VERSION`)
+4. The Android `versionName` (via `iching-android/build-apk.sh`, which reads `VERSION`) and iOS `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` in `iching-ios/`
+5. The Tauri desktop project — `tauri/scripts/sync-web.sh` copies the web app into `tauri/src/` and writes `VERSION` into `package.json`, `package-lock.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` and `src-tauri/Cargo.lock`; then rebuild the desktop packages (`iching.exe`, `iching-arm64.exe`, the Linux binaries/deb/rpm and, on a Mac, the `.dmg` files)
 
 | Version | Date | Changes |
 | --- | --- | --- |
@@ -109,6 +131,7 @@ Versioning is semantic (`MAJOR.MINOR.PATCH`): new features bump the minor versio
 | 1.3.0 | 2026-12-07 | New light theme; app moved to `iching.html` with `index.html` redirect; `help.html` rebuilt with guide and searchable 64-hexagram reference |
 | 1.3.1 | 2026-12-07 | README added; SEO metadata, structured data, and GitHub repo description/topics |
 | 1.4.0 | 2026-12-23 | Version tracking (`VERSION`); Android APK (`iching.apk`) and self-host installers (`INSTALL.sh`, `INSTALL.ps1`); web manifest and icons; help page shows the version |
+| 1.5.0 | 2026-12-25 | Tauri desktop apps updated to Tauri 2.13.1 with the current web app embedded; standalone Windows exe (x64 + ARM64), Linux binary/deb/rpm (x64 + ARM64), macOS build instructions; desktop builds versioned from `VERSION` |
 
 Earlier versions are reconstructed from the repository history before versioning was introduced; 1.4.0 is the first release with an explicit `VERSION` file.
 
@@ -138,6 +161,10 @@ The judgments and explanations follow the classic Richard Wilhelm translation, r
 | `VERSION` | Current app version (semantic `MAJOR.MINOR.PATCH`), read by the release process and Android build |
 | `manifest.json`, `icons/` | Web app manifest and Android/PWA icons (192, 512, maskable 512) |
 | `iching.apk` | Android Trusted Web Activity package of the live app |
+| `iching.exe`, `iching-arm64.exe` | Windows desktop builds (x64, ARM64) — standalone executables |
+| `iching`, `iching.deb`, `iching.rpm` | Linux x64 desktop build: binary, Debian/Ubuntu and Fedora/RHEL packages |
+| `iching-arm64`, `iching-arm64.deb`, `iching-arm64.rpm` | Linux ARM64 desktop build |
+| `tauri/` | Tauri 2 desktop project (see [`tauri/README.md`](tauri/README.md)) |
 | `INSTALL.sh` | Installer for macOS and Linux |
 | `INSTALL.ps1` | Installer for Windows |
 | `*.png` | Hexagram glyphs (`01 Creative.png` … `64 … .png`) |
@@ -147,7 +174,7 @@ The judgments and explanations follow the classic Richard Wilhelm translation, r
 
 ## Deployment
 
-The site is static and hosted at [radius.center](https://radius.center). Copy the files above (including `VERSION`, `manifest.json`, `icons/` and `iching.apk`) to the `/iching/` directory of the web server — there is nothing to build or install. The Android and iOS build projects live in `iching-android/` and `iching-ios/` inside this folder; both are excluded from the repository by `.gitignore` and must not be uploaded to the web server.
+The site is static and hosted at [radius.center](https://radius.center). Copy the files above (including `VERSION`, `manifest.json`, `icons/`, `iching.apk` and the desktop builds) to the `/iching/` directory of the web server — there is nothing to build or install. The Android and iOS build projects live in `iching-android/` and `iching-ios/` inside this folder; both are excluded from the repository by `.gitignore` and must not be uploaded to the web server. In `tauri/`, only `tauri/src/` (embedded in the binaries), `src-tauri/` and `scripts/` are source: `node_modules/`, `src-tauri/target/` and `src-tauri/gen/` are ignored.
 
 ## License
 

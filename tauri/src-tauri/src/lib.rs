@@ -1,1 +1,1 @@
-// Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
+// I Ching Oracle desktop shell: embeds the web app in ../src and loads it in the native web view.
